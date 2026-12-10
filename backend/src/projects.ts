@@ -105,6 +105,7 @@ async function readUpload(request: FastifyRequest): Promise<UploadPayload> {
       if (file.file.truncated) throw new HttpError(413, `Cada archivo puede pesar como máximo ${config.MAX_UPLOAD_MB} MB`)
       uploads.push({ filename: file.filename, data })
     } else {
+      if (part.valueTruncated) throw new HttpError(413, `El código HTML puede pesar como máximo ${config.MAX_UPLOAD_MB} MB`)
       fields[part.fieldname] = String(part.value)
     }
   }
