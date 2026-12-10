@@ -26,7 +26,9 @@ export async function buildApp() {
   await app.register(fastifyCookie)
   await app.register(fastifyFormbody)
   await app.register(fastifyMultipart, {
-    limits: { fileSize: config.maxUploadBytes, files: config.MAX_SITE_FILES, fields: 20 },
+    // fieldSize: el HTML pegado (campo `html`) usa el mismo tope que un archivo; sin él, busboy
+    // corta los campos en 1 MiB sin avisar.
+    limits: { fileSize: config.maxUploadBytes, fieldSize: config.maxUploadBytes, files: config.MAX_SITE_FILES, fields: 20 },
   })
   // Only for reply.sendFile() from the site routes; the root is given per call.
   await app.register(fastifyStatic, { root: config.dataDir, serve: false, cacheControl: false })
